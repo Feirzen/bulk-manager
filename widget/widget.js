@@ -11,7 +11,7 @@
 // minutes. Tapping the widget opens the dashboard and forces a fresh read.
 
 const RAW = 'https://raw.githubusercontent.com/Feirzen/bulk-manager/main/';
-const SITE = 'https://feirzen.github.io/bulk-manager/';
+const SITE = 'https://bulk-manager.wills-steven02.workers.dev/';
 
 const INK = new Color('#141B26');
 const MUTED = new Color('#8B939E');
