@@ -130,6 +130,44 @@
   /* Quiet note when the Health Sync shortcut has gone quiet. Gray, no alarm. */
   .syncline{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-3);margin:10px 2px 0;letter-spacing:.02em}
   .keymsg.ok{color:var(--protein)} .keymsg.bad{color:var(--over)}
+  /* Coach: goal card at the top of Home (assets/coach.js) */
+  .coach{border-top:3px solid var(--signal);animation:cgIn .45s ease both}
+  @keyframes cgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.coach{animation:none}}
+  .cg-head{display:flex;align-items:flex-start;gap:12px}
+  .cg-head > div{flex:1;min-width:0}
+  .cg-name{display:flex;align-items:center;gap:8px;font-size:18px;margin-top:4px}
+  .cg-ic{color:var(--signal);font-size:15px}
+  .cg-head small{display:block;font-size:12px;color:var(--ink-2);margin-top:2px}
+  .cg-x{flex:none;padding:8px 12px;border-radius:9px;border:1px solid var(--rule);background:none;color:var(--ink-2);
+    font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+  .cg-sec{margin-top:14px}
+  .cg-sec ul,.cg-sec ol{margin:6px 0 0 18px;font-size:13.5px;line-height:1.5}
+  .cg-sec li{margin-bottom:6px}
+  .cg-sec li:last-child{margin-bottom:0}
+  .cg-sec li b{color:var(--signal)}
+  .cg-why{margin-top:12px;font-size:12px;color:var(--ink-3)}
+  .cg-why summary{cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+  .cg-why p{margin-top:6px;line-height:1.5;color:var(--ink-2)}
+  .cg-lead{font-size:13px;color:var(--ink-2);margin:6px 0 12px}
+  .cg-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .cg-chip{display:flex;align-items:center;gap:8px;padding:12px;border-radius:10px;border:1px solid var(--rule);
+    background:var(--paper);color:var(--ink);font-family:inherit;font-size:13.5px;font-weight:500;cursor:pointer;
+    text-align:left;transition:border-color .25s ease,background-color .25s ease,transform .2s ease}
+  .cg-chip span{color:var(--ink-3);width:14px;text-align:center;transition:color .25s ease}
+  .cg-chip:active{transform:scale(.98)}
+  .cg-chip.on{border-color:var(--signal);background:color-mix(in srgb,var(--signal) 12%,var(--card))}
+  .cg-chip.on span{color:var(--signal)}
+  .cg-fields{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:12px;font-size:13px;color:var(--ink-2);align-items:center}
+  .cg-fields label{display:flex;align-items:center;gap:7px}
+  .cg-fields input,.cg-fields select{padding:9px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--card);
+    color:var(--ink);font-family:'IBM Plex Mono',monospace;font-size:13px;max-width:170px}
+  .cg-fields input[type=number]{width:80px}
+  .coach[hidden],.cg-fields[hidden]{display:none}
+  .cg-fields small{font-size:11px;color:var(--ink-3)}
+  .cg-acts{display:flex;gap:8px;margin-top:14px}
+  .cg-acts .go:disabled{opacity:.35;cursor:default}
+  .cg-msg{font-size:12px;color:var(--ink-2);margin-top:9px;min-height:0}
 </style>
 </head>
 <body>
@@ -147,6 +185,7 @@
     </div>
   </header>
   <p class="syncline" id="syncline" hidden></p>
+  <div class="card coach" id="coach" hidden></div>
   <div id="out"><div class="card"><div class="empty"><b>Loading</b></div></div></div>
 
   <details class="card keybox" id="key">
@@ -175,7 +214,7 @@
 </div>
 
 <nav>
-  <a href="index.html" class="on">Review</a>
+  <a href="index.html" class="on">Coach</a>
   <a href="workout.html">Workout</a>
   <a href="nutrition.html">Nutrition</a>
   <a href="nutrition.html#log">Log</a>
@@ -183,6 +222,7 @@
 
 <script src="assets/data.js"></script>
 <script src="assets/github.js"></script>
+<script src="assets/coach.js"></script>
 <script>
 const esc = s => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -462,6 +502,7 @@ if (!/^\d{4}-\d{2}$/.test(CUR) || CUR > monthKey(new Date())) CUR = monthKey(new
 document.getElementById('prev').onclick = () => { CUR = shiftMonth(CUR, -1); render(CUR); };
 document.getElementById('next').onclick = () => { CUR = shiftMonth(CUR, 1); render(CUR); };
 render(CUR);
+COACH.mount(document.getElementById('coach'));
 
 // ---------- Health Sync last ran ----------
 // Read-only. Looks back 3 weeks for the newest daily health file and shows a
